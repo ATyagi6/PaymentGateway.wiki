@@ -6,8 +6,9 @@ Placed the code at following Code Repository :
 
 # Application Structure: 
   Used the clean code approach in development of this project/demo. Below is the high-level code structure of the application.
-  IDE: Microsoft Visual Studio Community 2019
-  .Net Core Version: .Net Core 5.0 
+  Development done using:
+  **IDE: Microsoft Visual Studio Community 2019**
+  **.Net Core Version: .Net Core 5.0** 
 
 ![Application Structure](https://github.com/ATyagi6/Images/blob/55852cb64ad501c538fcef193d6ef49b760c2515/ApplicationStructure.png)
  
