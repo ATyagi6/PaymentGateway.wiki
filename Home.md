@@ -1,10 +1,10 @@
 
 
-# Code Repository: 
+# Code Repository 
 Placed the code at following Code Repository : 
   [Code Repository](https://github.com/ATyagi6/PaymentGateway.git)
 
-# Application Structure: 
+# Application Structure 
   Used the clean code approach in development of this project/demo. Below is the high-level code structure of the application.
   Development done using:
   **IDE: Microsoft Visual Studio Community 2019**
@@ -18,29 +18,27 @@ This is the api that will be called by Merchant to submit payment or get previou
 
 2. **PaymentGatewayDemo.Application:**
 This is the Class library and it is acting as application layer.Below are the functionalities implemented in this project  
- <ul>
-   <li>Implementation of CQRS for commands and queries.</li>
-   <li>Mapping of Entities to DTO and vice versa.</li></ul>
+ 
+    * Implementation of CQRS for commands and queries.
+    * Mapping of Entities to DTO and vice versa.
 
 3.  **PaymentGatewayDemo.Core:**
 This is the class library project and it is acting as domain layer, which is the core of the application all the domain specific logic will be sitting in this project. Below are the functionalities implemented in this project
-  <ul>
-   <li>Domain Classes/Entities are sitting here</li>
-   <li>Interfaces for the functionality needed by the domain and their implementation will be done in the infrastructure or ThirdParty project, so that 
-       the core is not dependent on any external dependencies and other project depends on the Core project.</li>
-   <li>Defined the Types of exception can be raised by the application as well in this project.</li>
-   <li>Logic for Masking the Credit Card.</li>
-  </ul>
+  
+    * Domain Classes/Entities are sitting here
+    * Interfaces for the functionality needed by the domain and their implementation will be done in the infrastructure or ThirdParty project, so that 
+      the core is not dependent on any external dependencies and other project depends on the Core project.
+    * Defined the Types of exception can be raised by the application as well in this project.
+    * Logic for Masking the Credit Card.
+  
 
 4.  **PaymentGatewayDemo.Infrastructure:** 
 This is a class library and in this project all the database logic is sitting. Used the In-Memory Entity Framework.
-Below are the Functionalities implemented: 
-  <ul>
-   <li>Used EF in Memory for simplicity. Here loading the default payment details and the merchant details in DB Context class.</li>
-   <li>Implemented the Interfaces defined in Core project for database interaction.</li>
-   <li>Logic to Generate JWT token for api authentication.</li>
-  </ul>	
-
+ Below are the Functionalities implemented: 
+    * Used EF in Memory for simplicity. Here loading the default payment details and the merchant details in DB Context class.
+    * Implemented the Interfaces defined in Core project for database interaction.
+    * Logic to Generate JWT token for api authentication.
+  
 5. **PaymentGatewayDemo.ThirdParty:** 
 All the logic to interact with the third party apis, sdk will be sitting here. Currently for payment gateway demo API we have Bank Simulator as third party so all the logic for calling the Bank Simulator is sitting in this project.
   Functionalities Implemented: 
@@ -49,16 +47,17 @@ All the logic to interact with the third party apis, sdk will be sitting here. C
 
 6. **CKOBankSimulator.API:** This is a simulator that has been built to support Payment Gateway Demo application.
    Added the simple functionality:
+
    * This simulator has some validation for the incoming payment request and based on pass and fail of the validation check it will return true or 
      false, which will be used by Payment API to set the payment status.
 
-# Sequence Diagram:
+# Sequence Diagram
 Below is the high-level flow of the Post Method call in the Payment Demo API
 ![SequenceDiagram](https://github.com/ATyagi6/Images/blob/55852cb64ad501c538fcef193d6ef49b760c2515/SequenceDiagram.jpg)
 
  
 
-# Steps to Run Application Using Swagger: 
+# Steps to Run Application Using Swagger 
    Pre-Requisite: Solution has been configured for multiple Start up project 
        * CKOBankSimulator.API
        * PaymentGatewayDemo.API
@@ -91,7 +90,7 @@ Call   **/api/PaymentGateway/Authentication** method with the valid **ClientID**
 
  ![PostAction](https://github.com/ATyagi6/Images/blob/55852cb64ad501c538fcef193d6ef49b760c2515/PostGet.png)
  
-# Dummy Data to Test API: 
+# Dummy Data to Test API 
    **Dummy CreditCard used:** 
    **_CreditCard="123456789987654"_**
    **_CVV ="123"_**
@@ -104,19 +103,20 @@ Call   **/api/PaymentGateway/Authentication** method with the valid **ClientID**
 
 This is the dummy data used by Bank Simulator to validate the card if we pass anything else in the payment request the bank simulator will send false in the response, in case the details are matched will return true.
 
-# Assumptions: 
+# Assumptions 
   *  Merchant has been already registered with payment api and we have shared the ClientId, and merchant using ClientId to validate the merchant and on 
      successful validation sending the jwt token.
   * Used In Memory Entity Framework.
   * Not used Automapper, as there were simple conversions, but could be used if the API grows with request and Response object.
 
-# Extra Mile: 
+# Extra Mile 
   * Added the basic unit test cases for API.
   * Implemented the Authentication.
   * Implemented the Swagger for API documentation.
   * Centralized exception handling in case of capturing unhandled error through middleware.
   * Implementation of CQRS Pattern for cleaner controllers.
-# Improvements: 
+
+# Improvements 
 
   * APIs could be deployed as docker, we can make use of docker compose to spin up multiple api at one go. Currently the solution properties have been 
     configured to multiple Start up projects.
@@ -127,8 +127,6 @@ This is the dummy data used by Bank Simulator to validate the card if we pass an
   * Unit test cases coverage could be improved.
   * Integration Testing coverage could be improved.
   * Right now, I have not included the. **gitignore** file to prevent check in of **appsettings.*.json** file to repository.
-
-
 
 # Deployment
   Currently both the APIs i.e., **PaymentGateway.Demo.API and CKO.BankSimulator** has been deployed to Azure using Azure App Service.
