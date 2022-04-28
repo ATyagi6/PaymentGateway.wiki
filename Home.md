@@ -1,9 +1,5 @@
 
 
-# Code Repository 
-Placed the code at following Code Repository : 
-  [Code Repository](https://github.com/ATyagi6/PaymentGateway.git)
-
 # Application Structure 
   Used the clean code approach in development of this project/demo. Below is the high-level code structure of the application.
   Development done using:
