@@ -84,6 +84,11 @@ Call   **/api/PaymentGateway/Authentication** method with the valid **ClientID**
 **Step 6:** Call the Post/Get methods, they should not throw Unauthorized error now. The request send to the api will include the Authorization Header in the CURL window of the swagger as shown below: 
 
  ![PostAction](https://github.com/ATyagi6/Images/blob/55852cb64ad501c538fcef193d6ef49b760c2515/PostGet.png)
+# Run Code Locally 
+To run code locally ,Please download the code from repository or clone the repository.
+There might be a chance that need to set the **Multiple Start Up Projects** for the solution as demo require need Bank Simulator API and PaymentGateway.Demo.API projects.Below is the screenshot of the Multiple Start up Projects settings 
+
+![Multiple Start up Project Settings](https://github.com/ATyagi6/Images/blob/777bdb7218110bb5b0941e6eb787323f086d4b6c/MultStartProject.JPG)
  
 # Dummy Data to Test API 
    **Dummy CreditCard used:** 
