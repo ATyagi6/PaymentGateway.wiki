@@ -133,9 +133,10 @@ This is the dummy data used by Bank Simulator to validate the card if we pass an
 # Deployment
   Currently both the APIs i.e., **PaymentGateway.Demo.API and CKO.BankSimulator** has been deployed to Azure using Azure App Service.
   * Below is the endpoint for the **PaymentGatewayDemo.API:** 
-     https://paymentgatewaydemoapi.azurewebsites.net/swagger/index.html
+     <br>https://paymentgatewaydemoapi.azurewebsites.net/swagger/index.html
+
   * Below is the endpoint for the **CKO.BankSimulator:**
-     https://ckobanksimulatorapi.azurewebsites.net/swagger/index.html
+     <br>https://ckobanksimulatorapi.azurewebsites.net/swagger/index.html
 ![Azure Deployment](https://github.com/ATyagi6/Images/blob/55852cb64ad501c538fcef193d6ef49b760c2515/AzureDeploy.png)
  
   
