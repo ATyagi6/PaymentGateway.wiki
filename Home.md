@@ -100,6 +100,21 @@ There might be a chance that need to set the **Multiple Start Up Projects** for 
    _**MerchantId = "123456789"_**
    **_MerchantName = "ABC Pvt Ltd."_**
    **_ClientId = "abcdret187543"_**
+# Create Payment Call
+To call the Payment Method use the below URL 
+https://paymentgatewaydemoapi.azurewebsites.net/api/PaymentGateway/Payment
+with Authorization Header - **Authorization: Bearer <token>**
+   * Data used to test the happy path : **_CreditCard="123456789987654"_**  **_CVV ="123"_**  **_ExpiryMonthYear="12/24"_**
+   * If used Incorrect Credit Card - API will throw Validation Error.
+   * Return Response 201 with Location as **<BaseURL>/api/PaymentGateway/Payment/`PaymentId`**
+
+
+# Get Payment History Details:
+To call the Payment Method use the below URL 
+https://paymentgatewaydemoapi.azurewebsites.net/api/PaymentGateway/Payment/<PaymentId>
+with Authorization Header - **Authorization: Bearer <token>**
+   * Happy Path will return 200 with the Payment Details.**Payment Status is 1 if Payment is successful or 0 in case of Payment Failed.**
+   * If PaymentId not found will return 404.
 
 This is the dummy data used by Bank Simulator to validate the card if we pass anything else in the payment request the bank simulator will send false in the response, in case the details are matched will return true.
 
