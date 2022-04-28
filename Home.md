@@ -49,8 +49,7 @@ All the logic to interact with the third party apis, sdk will be sitting here. C
 
 # Sequence Diagram
 Below is the high-level flow of the Post Method call in the Payment Demo API
-![SequenceDiagram](https://github.com/ATyagi6/Images/blob/55852cb64ad501c538fcef193d6ef49b760c2515/SequenceDiagram.jpg)
-
+![Sequence Diagram](https://github.com/ATyagi6/Images/blob/2e057e2a9cb1ee7e58037e42dad1ded1920812a1/SequenceLatest.JPG)
  
 
 # Steps to Run Application Using Swagger 
